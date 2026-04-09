@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitesh Jha — Performance Creative Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #ffffff;
+  --bg2: #f5f5f7;
+  --bg3: #000000;
+  --text: #1d1d1f;
+  --text2: #6e6e73;
+  --text3: #adadb8;
+  --accent: #0071e3;
+  --accent-light: #e8f1fb;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; height: 52px; background: rgba(255,255,255,0.82); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-size: 17px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--text2); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { background: var(--accent) !important; color: #fff !important; padding: 7px 16px; border-radius: 980px; font-weight: 500 !important; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 2rem 80px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,113,227,0.07) 0%, transparent 70%); pointer-events: none; }
+.hero-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(0,113,227,0.07) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black, transparent); }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent); font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 980px; margin-bottom: 2rem; border: 1px solid rgba(0,113,227,0.2); animation: fadeUp 0.6s ease both; }
+.hero-badge::before { content: ''; width: 6px; height: 6px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 6px #22c55e; }
+.hero-headline { font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.04em; margin-bottom: 1.5rem; max-width: 860px; animation: fadeUp 0.6s 0.1s ease both; }
+.hero-headline .blue { color: var(--accent); }
+.hero-sub { font-size: clamp(16px, 2vw, 19px); color: var(--text2); max-width: 520px; line-height: 1.65; font-weight: 300; margin-bottom: 2.5rem; animation: fadeUp 0.6s 0.2s ease both; }
+.hero-actions { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 13px 26px; border-radius: 980px; transition: all 0.2s; box-shadow: 0 4px 20px rgba(0,113,227,0.28); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(0,113,227,0.38); }
+.btn-secondary { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-size: 15px; font-weight: 500; padding: 13px 26px; border-radius: 980px; border: 1.5px solid rgba(0,113,227,0.28); transition: all 0.2s; }
+.btn-secondary:hover { background: var(--accent-light); }
+.hero-photo-wrap { margin-top: 4.5rem; position: relative; display: inline-block; animation: fadeUp 0.8s 0.4s ease both; }
+.ring { position: absolute; border-radius: 50%; border: 1px solid rgba(0,113,227,0.18); animation: pulse 3s ease-in-out infinite; }
+.ring1 { inset: -16px; }
+.ring2 { inset: -32px; animation-delay: 0.5s; border-color: rgba(0,113,227,0.09); }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.02)} }
+.hero-photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center top; border: 3px solid #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.13), 0 0 0 1px var(--border); position: relative; z-index: 1; display: block; }
+
+/* POSITIONING BAR */
+.pos-bar { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.pos-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,1fr); }
+.pos-item { padding: 2.2rem 2rem; text-align: center; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.pos-item:last-child { border-right: none; }
+.pos-icon { width: 40px; height: 40px; background: var(--accent-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.pos-label { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
+.pos-sub { font-size: 12px; color: var(--text3); }
+
+/* SHARED */
+.sec { padding: 7rem 2rem; max-width: 1080px; margin: 0 auto; }
+.stag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+.stag::before { content:''; width:16px; height:2px; background:var(--accent); border-radius:1px; }
+.stitle { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1rem; }
+.ssub { font-size: 17px; color: var(--text2); line-height: 1.65; max-width: 540px; font-weight: 300; }
+.divider { height: 1px; background: var(--border); max-width: 1080px; margin: 0 auto; }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3.5rem; }
+.about-text p { font-size: 16px; color: var(--text2); line-height: 1.8; margin-bottom: 1rem; font-weight: 300; }
+.about-text strong { color: var(--text); font-weight: 500; }
+.skills-g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.skill-c { background: var(--bg2); border-radius: var(--radius-sm); padding: 1rem 1.2rem; border: 1px solid var(--border); transition: all 0.2s; }
+.skill-c:hover { border-color: rgba(0,113,227,0.3); background: var(--accent-light); }
+.skill-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.skill-tag { font-size: 11px; color: var(--accent); font-weight: 500; }
+
+/* DARK */
+.dark-sec { background: #000; padding: 7rem 2rem; }
+.dark-inner { max-width: 1080px; margin: 0 auto; }
+.dark-inner .stag { color: #6e9fe3; }
+.dark-inner .stag::before { background: #6e9fe3; }
+.dark-inner .stitle { color: #f5f5f7; }
+.dark-inner .ssub { color: #6e6e73; }
+
+/* WORK — redesigned as single statement layout */
+.work-statement { margin-top: 3.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.06); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+.ws-item { background: #111; padding: 2.5rem; transition: background 0.2s; }
+.ws-item:hover { background: #161616; }
+.ws-item-icon { font-size: 24px; margin-bottom: 1.25rem; }
+.ws-item-title { font-size: 16px; font-weight: 500; color: #f5f5f7; margin-bottom: 0.6rem; line-height: 1.4; }
+.ws-item-desc { font-size: 13px; color: #6e6e73; line-height: 1.75; font-weight: 300; }
+.ws-item-tag { display: inline-flex; margin-top: 1.25rem; background: rgba(0,113,227,0.12); color: #6e9fe3; font-size: 11px; font-weight: 500; padding: 5px 12px; border-radius: 980px; border: 1px solid rgba(0,113,227,0.2); }
+
+/* SCRIPTS */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 3rem; }
+.tab { padding: 8px 18px; border-radius: 980px; font-size: 13px; font-weight: 500; border: 1.5px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; transition: all 0.2s; font-family: inherit; }
+.tab.active, .tab:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.placeholder { margin-top: 2rem; background: var(--bg2); border-radius: var(--radius); border: 1px dashed var(--border2); padding: 4rem 2rem; text-align: center; }
+.placeholder strong { display: block; font-size: 17px; color: var(--text2); font-weight: 500; margin-bottom: 0.5rem; }
+.placeholder p { font-size: 15px; color: var(--text3); font-weight: 300; }
+
+/* VIDEOS */
+.light-sec { background: var(--bg2); padding: 7rem 2rem; border-top: 1px solid var(--border); }
+.light-inner { max-width: 1080px; margin: 0 auto; }
+.cards3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 3rem; }
+.vcard { background: var(--bg); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--border); transition: all 0.25s; }
+.vcard:hover { border-color: rgba(0,113,227,0.25); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.07); }
+.vcard-icon { width: 44px; height: 44px; background: var(--accent-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; font-size: 20px; }
+.vcard-title { font-size: 15px; font-weight: 600; margin-bottom: 0.5rem; }
+.vcard-desc { font-size: 13px; color: var(--text2); line-height: 1.65; font-weight: 300; }
+.cs-pill { display: inline-flex; margin-top: 1rem; font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-light); padding: 4px 10px; border-radius: 980px; }
+
+/* NOW — redesigned as journey/chapter style */
+.now-chapters { margin-top: 3.5rem; display: flex; flex-direction: column; gap: 0; }
+.chapter { display: grid; grid-template-columns: 180px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: start; }
+.chapter:last-child { border-bottom: none; }
+.chapter-left { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 3px; }
+.chapter-num { font-size: 11px; font-family: monospace; color: #333; letter-spacing: 0.08em; }
+.chapter-phase { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+.chapter-right {}
+.chapter-title { font-size: 20px; font-weight: 500; color: #f5f5f7; margin-bottom: 0.6rem; line-height: 1.35; letter-spacing: -0.02em; }
+.chapter-desc { font-size: 14px; color: #6e6e73; line-height: 1.75; font-weight: 300; max-width: 560px; }
+.now-updated { margin-top: 2.5rem; font-size: 12px; color: #333; font-family: monospace; letter-spacing: 0.06em; }
+
+/* PROCESS */
+.proc-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin-top: 3rem; }
+.proc-c { background: var(--bg2); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--border); transition: all 0.2s; }
+.proc-c:hover { border-color: rgba(0,113,227,0.2); background: var(--accent-light); }
+.proc-num { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; font-family: monospace; }
+.proc-title { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+.proc-desc { font-size: 14px; color: var(--text2); line-height: 1.7; font-weight: 300; }
+
+/* BLOG */
+.blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 3rem; }
+.blog-c { background: var(--bg); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--border); transition: all 0.25s; }
+.blog-c:hover { border-color: rgba(0,113,227,0.2); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+.blog-tag { font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+.blog-title { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 0.6rem; letter-spacing: -0.02em; }
+.blog-preview { font-size: 13px; color: var(--text2); line-height: 1.65; font-weight: 300; }
+.blog-soon { margin-top: 1rem; font-size: 11px; color: var(--text3); font-weight: 500; }
+
+/* CONTACT */
+.contact-sec { padding: 8rem 2rem; text-align: center; position: relative; overflow: hidden; }
+.contact-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 100%, rgba(0,113,227,0.05) 0%, transparent 70%); pointer-events: none; }
+.contact-inner { max-width: 580px; margin: 0 auto; position: relative; z-index: 1; }
+.contact-title { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.25rem; }
+.contact-title span { color: var(--accent); }
+.contact-sub { font-size: 17px; color: var(--text2); margin-bottom: 2.5rem; line-height: 1.65; font-weight: 300; }
+.contact-link { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--accent); text-decoration: none; padding: 14px 28px; border-radius: 980px; border: 1.5px solid rgba(0,113,227,0.28); background: var(--accent-light); transition: all 0.2s; }
+.contact-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 8px 28px rgba(0,113,227,0.28); }
+
+/* FOOTER */
+footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 2rem; display: flex; justify-content: space-between; align-items: center; }
+footer p { font-size: 12px; color: var(--text3); }
+footer a { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 500; }
+
+/* ANIM */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media(max-width:768px){
+  nav{padding:0 1rem;} .nav-links{display:none;}
+  .hero{padding:100px 1.25rem 60px;}
+  .pos-inner{grid-template-columns:1fr;}
+  .pos-item{border-right:none;border-bottom:1px solid var(--border);}
+  .pos-item:last-child{border-bottom:none;}
+  .about-grid,.proc-grid{grid-template-columns:1fr;}
+  .work-statement{grid-template-columns:1fr;}
+  .cards3,.blog-grid{grid-template-columns:1fr;}
+  .chapter{grid-template-columns:1fr;gap:0.75rem;}
+  .sec{padding:4rem 1.25rem;}
+  .dark-sec,.light-sec{padding:4rem 1.25rem;}
+  footer{flex-direction:column;gap:.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Nitesh<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#scripts">Scripts</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#now">Now</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact" class="nav-cta">Work with me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <span class="hero-badge">Available for projects</span>
+  <h1 class="hero-headline">Creatives that <span class="blue">convert.</span><br>Not just impress.</h1>
+  <p class="hero-sub">I build performance video ads for DTC brands — combining editorial craft with the psychology of what actually makes people buy.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Work with me <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M7 1L13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#work" class="btn-secondary">See my work</a>
+  </div>
+  <div class="hero-photo-wrap">
+    <div class="ring ring2"></div>
+    <div class="ring ring1"></div>
+    <img src="photo.jpg" alt="Nitesh Jha" class="hero-photo">
+  </div>
+</section>
+
+<!-- POSITIONING BAR -->
+<div class="pos-bar">
+  <div class="pos-inner">
+    <div class="pos-item reveal">
+      <div class="pos-icon">🎯</div>
+      <div class="pos-label">Performance-Focused</div>
+      <div class="pos-sub">Every creative built to convert</div>
+    </div>
+    <div class="pos-item reveal">
+      <div class="pos-icon">📦</div>
+      <div class="pos-label">DTC Brands</div>
+      <div class="pos-sub">Consumer brands running paid traffic</div>
+    </div>
+    <div class="pos-item reveal">
+      <div class="pos-icon">⚡</div>
+      <div class="pos-label">Meta Ads Specialist</div>
+      <div class="pos-sub">Creatives built for the feed</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <p class="stag">About</p>
+  <h2 class="stitle">Where storytelling<br>meets strategy.</h2>
+  <p class="ssub">Most editors make things look good. I make things perform.</p>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Every cut, every hook, every second of pacing is informed by one question: <strong>will this make someone stop, watch, and buy?</strong></p>
+      <p>I work inside DTC brands running Meta Ads — building creatives from the ground up with a focus on what the data says actually works, not what looks impressive on a reel.</p>
+      <p>I'm actively developing <strong>direct response copywriting</strong> to complete the full picture — owning the hook, the narrative, and the edit end to end. That combination is rare, and the work it produces shows.</p>
+    </div>
+    <div class="skills-g">
+      <div class="skill-c"><div class="skill-name">Performance Video Editing</div><div class="skill-tag">Primary</div></div>
+      <div class="skill-c"><div class="skill-name">Meta Ads Creative</div><div class="skill-tag">Primary</div></div>
+      <div class="skill-c"><div class="skill-name">Direct Response Copy</div><div class="skill-tag">Developing</div></div>
+      <div class="skill-c"><div class="skill-name">AI-Assisted Production</div><div class="skill-tag">Active</div></div>
+      <div class="skill-c"><div class="skill-name">Hook Engineering</div><div class="skill-tag">Active</div></div>
+      <div class="skill-c"><div class="skill-name">Creative Strategy</div><div class="skill-tag">Active</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORK -->
+<div class="dark-sec" id="work">
+  <div class="dark-inner">
+    <p class="stag">Work</p>
+    <h2 class="stitle">Ads that have<br>done real work.</h2>
+    <p class="ssub">A look at the kind of creative I build — and what it's designed to do.</p>
+    <div class="work-statement reveal">
+      <div class="ws-item">
+        <div class="ws-item-icon">🎬</div>
+        <div class="ws-item-title">Performance Creatives for a Hair Care Brand</div>
+        <div class="ws-item-desc">Built a series of video ads for a DTC supplement brand running paid traffic on Meta. Each creative was engineered from the hook down — testing angles, structures, and emotional triggers to find what made people stop and stay.</div>
+        <span class="ws-item-tag">DTC · Meta Ads · Hair Care</span>
+      </div>
+      <div class="ws-item">
+        <div class="ws-item-icon">📈</div>
+        <div class="ws-item-title">Creatives that Scaled to Significant Ad Spend</div>
+        <div class="ws-item-desc">Multiple creatives from this body of work scaled to significant ad spend — not because they looked good, but because they held attention and moved people toward a decision. Results speak for themselves.</div>
+        <span class="ws-item-tag">Paid · Retention · Conversion</span>
+      </div>
+      <div class="ws-item">
+        <div class="ws-item-icon">🔁</div>
+        <div class="ws-item-title">Repeatable Quality, Not One-Off Wins</div>
+        <div class="ws-item-desc">The measure of good creative work isn't one lucky video — it's a consistent hit rate. The ability to go back to the brief, find a new angle, and produce something that performs again. That's what I focus on building.</div>
+        <span class="ws-item-tag">Consistency · Iteration</span>
+      </div>
+      <div class="ws-item">
+        <div class="ws-item-icon">🧠</div>
+        <div class="ws-item-title">Built on Understanding, Not Templates</div>
+        <div class="ws-item-desc">I don't swipe structures blindly. I study why ads work — the psychology behind the hook, the pacing that holds retention, the CTA framing that converts. Every creative starts with understanding the audience, not copying a competitor.</div>
+        <span class="ws-item-tag">Strategy · Psychology · Original</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<section class="sec" id="scripts">
+  <p class="stag">Scripts</p>
+  <h2 class="stitle">The words behind<br>the creatives.</h2>
+  <p class="ssub">Direct response scripts broken down by structure — hooks, mid sections, CTAs, and full scripts with swipe analysis.</p>
+  <div class="tabs">
+    <button class="tab active">All</button>
+    <button class="tab">Hooks</button>
+    <button class="tab">Mid Sections</button>
+    <button class="tab">CTAs</button>
+    <button class="tab">Full Scripts</button>
+    <button class="tab">Swipe Analysis</button>
+  </div>
+  <div class="placeholder">
+    <strong>Scripts coming soon</strong>
+    <p>Currently building my direct response copywriting portfolio. Check back soon.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEOS -->
+<div class="light-sec" id="videos">
+  <div class="light-inner">
+    <p class="stag">Videos</p>
+    <h2 class="stitle">Creative formats<br>built to convert.</h2>
+    <p class="ssub">AI-assisted video production across multiple formats — UGC, B-roll, cinematic, and more.</p>
+    <div class="cards3 reveal">
+      <div class="vcard"><div class="vcard-icon">🎭</div><div class="vcard-title">UGC Type</div><div class="vcard-desc">User-generated style creatives built with AI tools — authentic feel, performance-optimized structure.</div><span class="cs-pill">Coming Soon</span></div>
+      <div class="vcard"><div class="vcard-icon">🎬</div><div class="vcard-title">B-Roll Types</div><div class="vcard-desc">Cinematic B-roll sequences paired with direct response voiceover and hooks.</div><span class="cs-pill">Coming Soon</span></div>
+      <div class="vcard"><div class="vcard-icon">✏️</div><div class="vcard-title">Cartoon Character</div><div class="vcard-desc">Character-driven animated creatives generated with AI — strong engagement metrics.</div><span class="cs-pill">Coming Soon</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CINEMATIC -->
+<section class="sec" id="cinematic">
+  <p class="stag">Cinematic</p>
+  <h2 class="stitle">Short AI films.<br>Early stage.</h2>
+  <p class="ssub">Experimenting with AI-generated short cinematic content. This is where the creative work goes beyond ads.</p>
+  <div class="placeholder" style="margin-top:2rem;">
+    <strong>Early stage — watch this space</strong>
+    <p>First cinematic pieces in production. Coming soon.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NOW — redesigned as chapters -->
+<div class="dark-sec" id="now">
+  <div class="dark-inner">
+    <p class="stag">Now</p>
+    <h2 class="stitle">Where I am<br>in the journey.</h2>
+    <p class="ssub">A honest look at what I'm focused on, what I'm building toward, and what I'm learning right now.</p>
+    <div class="now-chapters reveal">
+      <div class="chapter">
+        <div class="chapter-left">
+          <span class="chapter-num">Chapter 01</span>
+          <span class="chapter-phase">Sharpening</span>
+        </div>
+        <div class="chapter-right">
+          <div class="chapter-title">Mastering direct response copywriting</div>
+          <div class="chapter-desc">Learning to write the way that sells — studying the classics, dissecting what makes people act, and building the ability to engineer a hook from scratch. The goal is to own both the writing and the edit.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-left">
+          <span class="chapter-num">Chapter 02</span>
+          <span class="chapter-phase">Building</span>
+        </div>
+        <div class="chapter-right">
+          <div class="chapter-title">This site as a living portfolio</div>
+          <div class="chapter-desc">imniteshjha.com is being built as more than a portfolio — it's a hub. Scripts, videos, cinematic work, and writing will all live here as the body of work grows. Every section will fill in over time.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-left">
+          <span class="chapter-num">Chapter 03</span>
+          <span class="chapter-phase">Developing</span>
+        </div>
+        <div class="chapter-right">
+          <div class="chapter-title">Building a swipe file and creative instincts</div>
+          <div class="chapter-desc">Daily habit: study ads that stop the scroll. Write one line about why they work. Over time, the patterns become instinct — and instinct is what separates creatives who guess from those who know.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-left">
+          <span class="chapter-num">Chapter 04</span>
+          <span class="chapter-phase">Moving toward</span>
+        </div>
+        <div class="chapter-right">
+          <div class="chapter-title">Working with brands that value performance creative</div>
+          <div class="chapter-desc">The next step is working with brands globally — ones that understand the difference between content that looks good and content that converts, and are willing to invest accordingly.</div>
+        </div>
+      </div>
+    </div>
+    <p class="now-updated">Last updated: April 2026</p>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section class="sec" id="process">
+  <p class="stag">Process</p>
+  <h2 class="stitle">How I work.</h2>
+  <p class="ssub">Four steps that separate performance creatives from everything else.</p>
+  <div class="proc-grid reveal">
+    <div class="proc-c"><div class="proc-num">Step 01</div><div class="proc-title">Understand the audience first</div><div class="proc-desc">Before touching the timeline, I study what your customers actually feel, want, and fear. The edit follows the insight — not the other way around.</div></div>
+    <div class="proc-c"><div class="proc-num">Step 02</div><div class="proc-title">Engineer the hook</div><div class="proc-desc">The first 3 seconds decide everything. I write and test multiple hook structures — a great edit with a weak hook is invisible.</div></div>
+    <div class="proc-c"><div class="proc-num">Step 03</div><div class="proc-title">Build for retention</div><div class="proc-desc">Every cut, every transition, every audio cue is deliberate. I edit to keep people watching — because watch time decides if the algorithm shows your ad or buries it.</div></div>
+    <div class="proc-c"><div class="proc-num">Step 04</div><div class="proc-title">Deliver iteration-ready assets</div><div class="proc-desc">I deliver versions, variations, and the logic behind each — so your media buyer has real options to test, not one video and a prayer.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BLOG -->
+<div class="light-sec" id="blog">
+  <div class="light-inner">
+    <p class="stag">Blog</p>
+    <h2 class="stitle">Opinions on things<br>that matter.</h2>
+    <p class="ssub">Personal takes on marketing, creative work, money, and building things from scratch.</p>
+    <div class="blog-grid reveal">
+      <div class="blog-c"><div class="blog-tag">Marketing</div><div class="blog-title">Why most video ads fail in the first 3 seconds</div><div class="blog-preview">The hook isn't just the opener — it's a promise. Most editors don't understand what they're promising or to whom.</div><div class="blog-soon">✦ Coming soon</div></div>
+      <div class="blog-c"><div class="blog-tag">Thinking</div><div class="blog-title">The geography arbitrage nobody talks about</div><div class="blog-preview">Same skills. Same output. Dramatically different pay depending on who you work for. Why this matters more than most people realize.</div><div class="blog-soon">✦ Coming soon</div></div>
+      <div class="blog-c"><div class="blog-tag">Creative</div><div class="blog-title">What separates ads that scale from ads that die</div><div class="blog-preview">The patterns that show up in every winning creative — and the invisible mistakes that kill campaigns quietly.</div><div class="blog-soon">✦ Coming soon</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-inner">
+    <h2 class="contact-title">Let's build something<br>that <span>converts.</span></h2>
+    <p class="contact-sub">I work with DTC brands that take their creative seriously. If you want ads built around real performance — let's talk.</p>
+    <a href="mailto:hi@imniteshjha.com" class="contact-link">hi@imniteshjha.com <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M7 1L13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nitesh Jha. All rights reserved.</p>
+  <a href="mailto:hi@imniteshjha.com">hi@imniteshjha.com</a>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => { if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*80); obs.unobserve(e.target); } });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); t.classList.add('active'); });
+});
+</script>
+</body>
+</html>
